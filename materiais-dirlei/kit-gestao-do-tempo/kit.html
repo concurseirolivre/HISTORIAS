@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kit Tempo &amp; Mente · Dirlei Junior</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #1d3557; --green: #1a4331; --gold: #cda333; --gold-soft: #f3e8c6;
+    --cream: #f2f0eb; --sand: #dfdcd5; --ink: #1a1c20; --muted: #5d6470; --line: #c9c5bc;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Work Sans", sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; background: #888; }
+  .page {
+    width: 210mm; height: 297mm; background: #fff; position: relative; overflow: hidden;
+    padding: 18mm 17mm 22mm; page-break-after: always; display: flex; flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: "Instrument Serif", serif; font-weight: 400; margin: 0; line-height: 1.02; }
+  em { font-style: italic; color: var(--gold); }
+
+  /* cabeçalho de ficha */
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; margin-bottom: 7mm; }
+  .tag { font-size: 7.5pt; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; margin-bottom: 3mm; }
+  .tag::before { content: ""; width: 22px; height: 1.5px; background: var(--gold); }
+  .top h2 { font-size: 34pt; }
+  .num { font-family: "Instrument Serif", serif; font-style: italic; color: var(--gold); font-size: 54pt; line-height: .8; }
+  .lead { color: var(--muted); margin: 0 0 6mm; max-width: 150mm; }
+  .meta { display: flex; gap: 8mm; margin-bottom: 6mm; font-size: 9pt; color: var(--muted); }
+  .meta span { flex: 1; border-bottom: 1px solid var(--line); padding-bottom: 1.5mm; }
+  .meta span:last-child { flex: .5; }
+
+  .box { border-radius: 4mm; background: var(--cream); padding: 5mm 6mm; }
+  .tip { background: var(--gold-soft); border-left: 3px solid var(--gold); border-radius: 0 3mm 3mm 0; padding: 3.5mm 5mm; font-size: 9.5pt; }
+  .tip b { color: var(--navy); }
+  .label { font-size: 7.5pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--navy); }
+  .lines { background-image: linear-gradient(transparent calc(100% - 1px), var(--line) 0); background-size: 100% 8mm; }
+
+  footer {
+    position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; align-items: center;
+    font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--sand); padding-top: 3mm;
+  }
+  footer .brand { display: flex; align-items: center; gap: 6px; color: var(--navy); font-weight: 500; }
+  footer .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; }
+  footer .dot svg { width: 9px; height: 9px; }
+
+  /* capa */
+  .cover { background: var(--navy); color: #fff; padding: 22mm 20mm; }
+  .cover .ring { position: absolute; width: 190mm; height: 190mm; border-radius: 50%; border: 1.5px solid rgba(205,163,51,.45); right: -70mm; top: -60mm; }
+  .cover .ring2 { position: absolute; width: 120mm; height: 120mm; border-radius: 50%; border: 1px solid rgba(205,163,51,.25); left: -50mm; bottom: 30mm; }
+  .cover .kicker { font-size: 8.5pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-soft); display: flex; align-items: center; gap: 10px; }
+  .cover .kicker::before { content: ""; width: 30px; height: 1.5px; background: var(--gold); }
+  .cover h1 { font-size: 66pt; margin: 46mm 0 6mm; }
+  .cover h1 em { display: block; }
+  .cover .sub { font-size: 13pt; color: rgba(255,255,255,.78); max-width: 130mm; font-weight: 300; }
+  .cover .script { font-family: "Caveat", cursive; font-size: 26pt; color: var(--gold); margin-top: 10mm; transform: rotate(-3deg); display: inline-block; }
+  .cover .index { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 10mm; font-size: 10pt; color: rgba(255,255,255,.85); }
+  .cover .index div { display: flex; gap: 4mm; border-top: 1px solid rgba(255,255,255,.15); padding-top: 3mm; }
+  .cover .index b { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--gold); font-size: 14pt; line-height: 1; }
+  .cover .author { margin-top: 12mm; display: flex; align-items: center; gap: 4mm; font-size: 9pt; color: rgba(255,255,255,.7); }
+  .cover .author .mark { width: 11mm; height: 11mm; border-radius: 50%; background: var(--gold); display: grid; place-items: center; color: var(--navy); }
+  .cover .author .mark svg { width: 6.5mm; height: 6.5mm; }
+  .cover .author strong { display: block; font-family: "Instrument Serif", serif; font-weight: 400; color: #fff; font-size: 15pt; }
+
+  /* como usar */
+  .howto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 2mm 0 7mm; }
+  .howto-grid .box h3 { font-size: 16pt; margin-bottom: 2mm; }
+  .howto-grid .box p { margin: 0; font-size: 9.5pt; color: var(--muted); }
+  .big-quote { font-family: "Instrument Serif", serif; font-size: 25pt; line-height: 1.1; margin: 4mm 0 7mm; }
+  .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 3mm; }
+  .rules li { display: flex; gap: 4mm; align-items: flex-start; }
+  .rules li::before { content: "✦"; color: var(--gold); font-size: 9pt; margin-top: 1px; }
+
+  /* 1. mapa da semana */
+  table { border-collapse: collapse; width: 100%; }
+  .week th { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--navy); padding: 2.2mm 1mm; font-weight: 500; }
+  .week th:first-child { background: transparent; }
+  .week td { border: 1px solid var(--line); height: 18mm; vertical-align: top; padding: 1mm; font-size: 7pt; color: var(--muted); }
+  .week td.rowh { width: 19mm; background: var(--cream); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); font-weight: 600; vertical-align: middle; text-align: center; border-color: var(--cream); }
+  .week td.rowh small { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 6.5pt; }
+  .legend { display: flex; gap: 5mm; font-size: 8pt; color: var(--muted); margin: 3mm 0 5mm; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .reflect { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .reflect .box { padding: 4mm; }
+  .reflect p { margin: 0 0 2mm; font-size: 9pt; font-weight: 500; color: var(--navy); }
+  .reflect .lines { height: 32mm; }
+
+  /* 2. registro */
+  .rpd th { font-size: 7.3pt; letter-spacing: .1em; text-transform: uppercase; text-align: left; color: var(--navy); padding: 0 2mm 2mm; vertical-align: bottom; font-weight: 600; }
+  .rpd th small { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 7pt; margin-top: 1mm; }
+  .rpd td { border: 1px solid var(--line); height: 33mm; vertical-align: top; padding: 2mm; font-size: 8pt; }
+  .rpd tr.ex td { background: var(--cream); border-color: var(--sand); color: var(--muted); font-family: "Caveat", cursive; font-size: 12.5pt; line-height: 1.15; height: auto; }
+  .rpd tr.ex td:first-child::before { content: "exemplo"; display: block; font-family: "Work Sans"; font-size: 6.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1mm; }
+  .traps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 5mm; }
+  .traps div { background: var(--cream); border-radius: 3mm; padding: 3mm; font-size: 8pt; color: var(--muted); }
+  .traps b { display: block; font-family: "Instrument Serif", serif; font-weight: 400; font-size: 12.5pt; color: var(--ink); margin-bottom: .5mm; }
+
+  /* 3. matriz */
+  .matrix { display: grid; grid-template-columns: 8mm 1fr 1fr; grid-template-rows: 7mm 1fr 1fr; gap: 3mm; flex: 1; min-height: 0; max-height: 150mm; }
+  .matrix .ax { font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .matrix .ax.v { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .q { border-radius: 4mm; padding: 4.5mm; display: flex; flex-direction: column; }
+  .q h3 { font-size: 17pt; }
+  .q .hint { font-size: 8.3pt; margin: 1mm 0 2mm; opacity: .8; }
+  .q .lines { flex: 1; background-size: 100% 7.5mm; }
+  .q1 { background: var(--navy); color: #fff; } .q1 .lines { background-image: linear-gradient(transparent calc(100% - 1px), rgba(255,255,255,.22) 0); }
+  .q2 { background: var(--gold-soft); }
+  .q3 { background: var(--cream); }
+  .q4 { background: #fff; border: 1.5px dashed var(--line); }
+  .q .pill { align-self: flex-start; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; padding: 1mm 2.5mm; border-radius: 10mm; font-weight: 600; margin-bottom: 2mm; }
+  .q1 .pill { background: var(--gold); color: var(--navy); } .q2 .pill { background: var(--navy); color: #fff; } .q3 .pill { background: var(--sand); color: var(--navy); } .q4 .pill { background: var(--cream); color: var(--muted); }
+  .mine { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5mm; margin-top: 5mm; }
+
+  /* 4. passos */
+  .task-head { display: grid; grid-template-columns: 1fr 48mm; gap: 5mm; margin-bottom: 5mm; }
+  .field { border-bottom: 1.5px solid var(--navy); padding: 6mm 0 1.5mm; font-size: 8pt; color: var(--muted); }
+  .scale { display: flex; justify-content: space-between; gap: 1.5mm; margin-top: 2mm; }
+  .scale span { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: 2mm; font-size: 8pt; padding: 1mm 0; color: var(--muted); }
+  .steps { display: grid; gap: 2.5mm; }
+  .stepr { display: grid; grid-template-columns: 9mm 1fr 22mm 18mm; gap: 3mm; align-items: center; }
+  .stepr .n { width: 9mm; height: 9mm; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; font-family: "Instrument Serif", serif; font-style: italic; color: var(--navy); font-size: 12pt; }
+  .stepr .w { border-bottom: 1px solid var(--line); height: 9mm; }
+  .stepr .t { border-bottom: 1px solid var(--line); height: 9mm; font-size: 7pt; color: var(--muted); display: flex; align-items: flex-end; padding-bottom: 1mm; }
+  .stepr .c { display: flex; align-items: center; gap: 2mm; font-size: 7.5pt; color: var(--muted); }
+  .stepr .c i { width: 5.5mm; height: 5.5mm; border: 1.5px solid var(--navy); border-radius: 1.5mm; display: inline-block; }
+  .steps-h { display: grid; grid-template-columns: 9mm 1fr 22mm 18mm; gap: 3mm; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 1mm; }
+  .reward { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 6mm; }
+  .reward .lines { height: 26mm; }
+
+  /* 5. dizer não */
+  .formula { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-bottom: 5mm; }
+  .formula div { border-radius: 3.5mm; padding: 4mm 3.5mm; background: var(--cream); position: relative; }
+  .formula div::after { content: "→"; position: absolute; right: -3mm; top: 50%; transform: translate(50%, -50%); color: var(--gold); font-weight: 600; z-index: 1; }
+  .formula div:last-child::after { display: none; }
+  .formula b { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 15pt; display: block; color: var(--navy); }
+  .formula span { font-size: 8.3pt; color: var(--muted); }
+  .scripts { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 5mm; }
+  .scripts p { margin: 0; background: #fff; border: 1px solid var(--sand); border-radius: 3mm; padding: 3mm 4mm; font-family: "Instrument Serif", serif; font-style: italic; font-size: 12.5pt; line-height: 1.2; }
+  .scripts p small { display: block; font-family: "Work Sans"; font-style: normal; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1mm; }
+  .practice { display: grid; grid-template-columns: 1.4fr 1fr; gap: 5mm; }
+  .practice .lines { height: 48mm; }
+  .meter { display: grid; gap: 3mm; }
+  .meter .row { font-size: 8.5pt; }
+  .meter .bar { display: flex; gap: 1mm; margin-top: 1.5mm; }
+  .meter .bar span { flex: 1; height: 6mm; border: 1px solid var(--line); border-radius: 1mm; font-size: 6.5pt; text-align: center; line-height: 6mm; color: var(--muted); }
+
+  /* 6. check-in */
+  .rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 6mm; }
+  .rate .box { padding: 4mm; }
+  .rate .label { display: block; margin-bottom: 2.5mm; }
+  .dots { display: flex; justify-content: space-between; }
+  .dots i { width: 6.5mm; height: 6.5mm; border-radius: 50%; border: 1.5px solid var(--navy); display: grid; place-items: center; font-style: normal; font-size: 7pt; color: var(--muted); background: #fff; }
+  .dots + small { display: flex; justify-content: space-between; font-size: 6.8pt; color: var(--muted); margin-top: 1.5mm; }
+  .qs { display: grid; gap: 5mm; }
+  .qs .qq h3 { font-size: 18pt; margin-bottom: 1mm; }
+  .qs .qq h3 b { font-weight: 400; color: var(--gold); font-style: italic; margin-right: 2mm; }
+  .qs .qq .lines { height: 24mm; }
+  .bring { background: var(--navy); color: #fff; border-radius: 4mm; padding: 5mm 6mm; margin-top: 6mm; display: grid; grid-template-columns: 1fr 1.6fr; gap: 6mm; align-items: center; }
+  .bring h3 { font-size: 19pt; }
+  .bring h3 em { display: block; }
+  .bring .lines { height: 24mm; background-image: linear-gradient(transparent calc(100% - 1px), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<section class="page cover">
+  <div class="ring"></div><div class="ring2"></div>
+  <div class="kicker">Kit de apoio · Terapia Cognitivo-Comportamental</div>
+  <h1>Tempo <em>&amp; Mente</em></h1>
+  <p class="sub">Fichas para entender para onde vai o seu tempo e o que, por dentro, faz você adiar, se sobrecarregar ou não conseguir parar.</p>
+  <span class="script">Procrastinação não é preguiça.</span>
+
+  <div class="index">
+    <div><b>01</b>Mapa da semana</div>
+    <div><b>02</b>Registro da procrastinação</div>
+    <div><b>03</b>Matriz de prioridades</div>
+    <div><b>04</b>Do grande ao pequeno</div>
+    <div><b>05</b>Roteiro para dizer não</div>
+    <div><b>06</b>Check-in semanal</div>
+  </div>
+
+  <div class="author">
+    <span class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/><path d="M22 17.5h1.5a2.5 2.5 0 0 1 0 5H21.6"/><path d="M12 12c-1.5-1.5 1.5-2.5 0-4.5"/><path d="M15.5 12c-1.5-1.5 1.5-2.5 0-4.5"/><path d="M19 12c-1.5-1.5 1.5-2.5 0-4.5"/></svg></span>
+    <span><strong>Dirlei Junior</strong>Psicólogo · CRP 04/71821 · dirleidias.com</span>
+  </div>
+</section>
+
+<!-- ===================== COMO USAR ===================== -->
+<section class="page">
+  <div class="top"><div><div class="tag">Antes de começar</div><h2>Como usar <em>este kit</em></h2></div></div>
+
+  <p class="big-quote">Quase nunca o problema é falta de agenda. Muitas vezes é o que sentimos diante da tarefa: medo de errar, cansaço, culpa, ou a dificuldade de dizer <em>não</em>.</p>
+
+  <div class="howto-grid">
+    <div class="box"><h3>Uma ficha por vez</h3><p>Vamos combinar em sessão qual ficha usar a cada fase do processo. Não é preciso fazer todas de uma vez.</p></div>
+    <div class="box"><h3>Sem nota, sem certo ou errado</h3><p>As fichas servem para observar, não para julgar. Uma semana “bagunçada” registrada com sinceridade vale mais do que uma semana perfeita inventada.</p></div>
+    <div class="box"><h3>Escreva no momento</h3><p>Sempre que possível, anote perto do acontecimento. A memória costuma suavizar ou exagerar o que aconteceu.</p></div>
+    <div class="box"><h3>Traga para a sessão</h3><p>O que você registra vira material de trabalho. É a partir dele que vamos entender seus padrões juntos.</p></div>
+  </div>
+
+  <div class="label" style="margin-bottom:3mm">Lembretes importantes</div>
+  <ul class="rules">
+    <li>Não esqueça de incluir o descanso. Pausa também é parte do planejamento.</li>
+    <li>Se uma ficha gerar muito desconforto, pare e leve isso para a próxima sessão.</li>
+    <li>Progresso não é linear. Dias difíceis fazem parte do caminho.</li>
+  </ul>
+
+  <div class="tip" style="margin-top:auto"><b>Importante:</b> este material apoia o processo terapêutico e não substitui o acompanhamento psicológico. Em situação de crise, ligue para o CVV no 188 (24h, gratuito) ou procure o serviço de saúde mais próximo.</div>
+  <footer><span class="brand"><span class="dot"><svg viewBox="0 0 32 32" fill="none" stroke="#cda333" stroke-width="2.4" stroke-linecap="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/></svg></span>Dirlei Junior · Psicólogo · CRP 04/71821</span><span>Kit Tempo &amp; Mente</span></footer>
+</section>
+
+<!-- ===================== 01 MAPA DA SEMANA ===================== -->
+<section class="page">
+  <div class="top"><div><div class="tag">Ficha 01 · Observar</div><h2>Mapa <em>da semana</em></h2></div><span class="num">01</span></div>
+  <p class="lead">Durante 7 dias, anote o que você <b>realmente fez</b> em cada período, não o que tinha planejado. Depois, pinte ou marque cada espaço com a legenda.</p>
+  <div class="meta"><span>Nome:</span><span>Semana de:</span></div>
+
+  <table class="week">
+    <tr><th></th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr>
+    <tr><td class="rowh">Manhã<small>até 12h</small></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rowh">Início da tarde<small>12h–15h</small></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rowh">Fim da tarde<small>15h–18h</small></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rowh">Noite<small>18h–22h</small></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rowh">Madrugada<small>após 22h</small></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="legend">
+    <span><i style="background:#1d3557"></i>Obrigações (trabalho, estudo)</span>
+    <span><i style="background:#cda333"></i>O que é importante pra mim</span>
+    <span><i style="background:#1a4331"></i>Descanso e prazer</span>
+    <span><i style="background:#dfdcd5"></i>Tempo “que escapou” (telas, adiamento)</span>
+  </div>
+
+  <div class="reflect">
+    <div class="box"><p>O que mais me surpreendeu ao olhar a semana?</p><div class="lines"></div></div>
+    <div class="box"><p>Em que momentos o tempo “escapou”? O que eu sentia?</p><div class="lines"></div></div>
+    <div class="box"><p>Quanto espaço teve para descanso de verdade?</p><div class="lines"></div></div>
+  </div>
+  <footer><span class="brand"><span class="dot"><svg viewBox="0 0 32 32" fill="none" stroke="#cda333" stroke-width="2.4" stroke-linecap="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/></svg></span>Dirlei Junior · Psicólogo · CRP 04/71821</span><span>Material de apoio ao processo terapêutico</span></footer>
+</section>
+
+<!-- ===================== 02 REGISTRO DA PROCRASTINAÇÃO ===================== -->
+<section class="page">
+  <div class="top"><div><div class="tag">Ficha 02 · Entender</div><h2>Registro da <em>procrastinação</em></h2></div><span class="num">02</span></div>
+  <p class="lead">Quando perceber que está adiando algo, pare um instante e registre. O objetivo não é se culpar, e sim descobrir <b>o que acontece por dentro</b> nesse momento.</p>
+  <div class="meta"><span>Nome:</span><span>Semana de:</span></div>
+
+  <table class="rpd">
+    <tr>
+      <th style="width:20%">Situação<small>Qual tarefa? Quando?</small></th>
+      <th style="width:22%">Pensamento<small>O que passou pela cabeça?</small></th>
+      <th style="width:15%">Emoção<small>Qual e quanto (0–10)?</small></th>
+      <th style="width:16%">O que fiz<small>No lugar da tarefa</small></th>
+      <th style="width:27%">Outra forma de ver<small>E qual o menor próximo passo?</small></th>
+    </tr>
+    <tr class="ex">
+      <td>Relatório do trabalho, terça à noite</td>
+      <td>“Se não ficar perfeito, vão perceber que eu não sou bom o suficiente.”</td>
+      <td>Ansiedade 8<br>Vergonha 6</td>
+      <td>Fiquei 2h no celular e fui dormir tarde.</td>
+      <td>“Um rascunho imperfeito é melhor que nada.” Passo: abrir o arquivo e escrever só o título.</td>
+    </tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="label" style="margin-top:5mm">Armadilhas comuns: alguma parece com você?</div>
+  <div class="traps">
+    <div><b>Perfeccionismo</b>“Só começo quando der pra fazer direito.”</div>
+    <div><b>Tudo ou nada</b>“Se não dá pra fazer tudo, não faço nada.”</div>
+    <div><b>Humor primeiro</b>“Vou fazer quando estiver com vontade.”</div>
+    <div><b>Catastrofização</b>“Vai dar errado de qualquer jeito.”</div>
+  </div>
+  <footer><span class="brand"><span class="dot"><svg viewBox="0 0 32 32" fill="none" stroke="#cda333" stroke-width="2.4" stroke-linecap="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/></svg></span>Dirlei Junior · Psicólogo · CRP 04/71821</span><span>Material de apoio ao processo terapêutico</span></footer>
+</section>
+
+<!-- ===================== 03 MATRIZ ===================== -->
+<section class="page">
+  <div class="top"><div><div class="tag">Ficha 03 · Escolher</div><h2>Matriz de <em>prioridades</em></h2></div><span class="num">03</span></div>
+  <p class="lead">Liste suas tarefas da semana e distribua cada uma num quadrante. Antes de colocar, faça a pergunta: <b>“isso é mesmo meu, ou estou assumindo pelos outros?”</b></p>
+
+  <div class="matrix">
+    <div></div><div class="ax">Urgente</div><div class="ax">Não urgente</div>
+    <div class="ax v">Importante</div>
+    <div class="q q1"><span class="pill">Fazer agora</span><h3>Urgente e importante</h3><p class="hint">Prazos reais, crises, saúde.</p><div class="lines"></div></div>
+    <div class="q q2"><span class="pill">Agendar</span><h3>Importante, sem pressa</h3><p class="hint">Onde mora a vida que eu quero: saúde, estudo, relações, descanso.</p><div class="lines"></div></div>
+    <div class="ax v">Pouco importante</div>
+    <div class="q q3"><span class="pill">Combinar / delegar</span><h3>Urgente pros outros</h3><p class="hint">Pedidos, interrupções, mensagens.</p><div class="lines"></div></div>
+    <div class="q q4"><span class="pill">Reduzir</span><h3>Nem urgente, nem importante</h3><p class="hint">O que ocupa sem nutrir.</p><div class="lines"></div></div>
+  </div>
+
+  <div class="mine">
+    <div class="box"><span class="label">Tarefas que não são minhas (ou não só minhas)</span><div class="lines" style="height:22mm"></div></div>
+    <div class="tip" style="align-self:stretch"><b>Para refletir:</b> o quadrante <b>“Importante, sem pressa”</b> costuma ser o mais esquecido, e é justamente o que mais cuida de você. Que tarefa dele vai ganhar um horário fixo esta semana?</div>
+  </div>
+  <footer><span class="brand"><span class="dot"><svg viewBox="0 0 32 32" fill="none" stroke="#cda333" stroke-width="2.4" stroke-linecap="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/></svg></span>Dirlei Junior · Psicólogo · CRP 04/71821</span><span>Material de apoio ao processo terapêutico</span></footer>
+</section>
+
+<!-- ===================== 04 DO GRANDE AO PEQUENO ===================== -->
+<section class="page">
+  <div class="top"><div><div class="tag">Ficha 04 · Agir</div><h2>Do grande <em>ao pequeno</em></h2></div><span class="num">04</span></div>
+  <p class="lead">Tarefas grandes paralisam. Quebre a tarefa em passos tão pequenos que caibam em <b>10 minutos</b> e pareçam quase fáceis demais. A motivação costuma vir <b>depois</b> de começar, não antes.</p>
+
+  <div class="task-head">
+    <div><span class="label">A tarefa que estou adiando</span><div class="field">&nbsp;</div></div>
+    <div><span class="label">Peso dela hoje (0–10)</span><div class="scale"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div></div>
+  </div>
+
+  <div class="steps-h"><span></span><span>Passo de até 10 minutos</span><span>Quando</span><span>Feito</span></div>
+  <div class="steps">
+    <div class="stepr"><span class="n">1</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+    <div class="stepr"><span class="n">2</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+    <div class="stepr"><span class="n">3</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+    <div class="stepr"><span class="n">4</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+    <div class="stepr"><span class="n">5</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+    <div class="stepr"><span class="n">6</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+    <div class="stepr"><span class="n">7</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+    <div class="stepr"><span class="n">8</span><span class="w"></span><span class="t"></span><span class="c"><i></i></span></div>
+  </div>
+
+  <div class="reward">
+    <div class="box"><span class="label">Depois do 1º passo, como me senti?</span><div class="lines"></div></div>
+    <div class="box"><span class="label">Uma pequena recompensa ao terminar</span><div class="lines"></div></div>
+  </div>
+
+  <div class="tip" style="margin-top:auto"><b>Dica:</b> se até o passo 1 parece pesado, ele ainda está grande demais. “Escrever o relatório” vira “abrir o arquivo”. Começar pequeno não é trapaça, é estratégia.</div>
+  <footer><span class="brand"><span class="dot"><svg viewBox="0 0 32 32" fill="none" stroke="#cda333" stroke-width="2.4" stroke-linecap="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/></svg></span>Dirlei Junior · Psicólogo · CRP 04/71821</span><span>Material de apoio ao processo terapêutico</span></footer>
+</section>
+
+<!-- ===================== 05 DIZER NÃO ===================== -->
+<section class="page">
+  <div class="top"><div><div class="tag">Ficha 05 · Proteger</div><h2>Roteiro para <em>dizer não</em></h2></div><span class="num">05</span></div>
+  <p class="lead">Cada “sim” automático ocupa um tempo que era seu. Dizer não com respeito, para o outro e para você, é uma habilidade, e se aprende com prática.</p>
+
+  <div class="formula">
+    <div><b>1. Pausa</b><span>“Deixa eu ver minha agenda e te respondo.”</span></div>
+    <div><b>2. Acolha</b><span>Reconheça o pedido e a pessoa.</span></div>
+    <div><b>3. Seja claro</b><span>Diga o não sem se justificar demais.</span></div>
+    <div><b>4. Ofereça</b><span>Se quiser, proponha uma alternativa.</span></div>
+  </div>
+
+  <div class="label" style="margin-bottom:2.5mm">Frases para se inspirar</div>
+  <div class="scripts">
+    <p><small>No trabalho</small>“Entendo que é importante. Esta semana não consigo assumir mais isso sem atrasar o que já está comigo.”</p>
+    <p><small>Com a família</small>“Eu gosto de te ajudar, mas hoje preciso desse tempo pra mim. Podemos ver amanhã?”</p>
+    <p><small>Com amigos</small>“Que bom que lembrou de mim! Dessa vez vou ficar de fora, preciso descansar.”</p>
+    <p><small>Para ganhar tempo</small>“Posso te responder até amanhã? Quero ver se consigo fazer isso bem.”</p>
+  </div>
+
+  <div class="practice">
+    <div class="box"><span class="label">Um pedido que quero recusar · o que vou dizer</span><div class="lines"></div></div>
+    <div class="box meter">
+      <span class="label">Culpa (0–10)</span>
+      <div class="row">Antes de dizer não<div class="bar"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div></div>
+      <div class="row">Um dia depois<div class="bar"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div></div>
+      <div class="row" style="font-size:8pt;color:var(--muted)">O que aconteceu de fato?</div>
+      <div class="lines" style="height:10mm"></div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:auto"><b>Lembre:</b> sentir culpa ao dizer não não significa que você fez algo errado. Muitas vezes é só sinal de que você está fazendo algo novo.</div>
+  <footer><span class="brand"><span class="dot"><svg viewBox="0 0 32 32" fill="none" stroke="#cda333" stroke-width="2.4" stroke-linecap="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/></svg></span>Dirlei Junior · Psicólogo · CRP 04/71821</span><span>Material de apoio ao processo terapêutico</span></footer>
+</section>
+
+<!-- ===================== 06 CHECK-IN ===================== -->
+<section class="page">
+  <div class="top"><div><div class="tag">Ficha 06 · Acompanhar</div><h2>Check-in <em>semanal</em></h2></div><span class="num">06</span></div>
+  <p class="lead">Reserve 10 minutos no fim da semana. Olhe para trás com curiosidade, não com cobrança.</p>
+  <div class="meta"><span>Nome:</span><span>Semana de:</span></div>
+
+  <div class="rate">
+    <div class="box"><span class="label">Energia</span><div class="dots"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><small><span>sem energia</span><span>com energia</span></small></div>
+    <div class="box"><span class="label">Sobrecarga</span><div class="dots"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><small><span>leve</span><span>no limite</span></small></div>
+    <div class="box"><span class="label">Descanso</span><div class="dots"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><small><span>nenhum</span><span>suficiente</span></small></div>
+  </div>
+
+  <div class="qs">
+    <div class="qq"><h3><b>1.</b>O que funcionou esta semana?</h3><div class="lines"></div></div>
+    <div class="qq"><h3><b>2.</b>Onde eu travei, e o que eu sentia ali?</h3><div class="lines"></div></div>
+    <div class="qq"><h3><b>3.</b>Qual é o meu pequeno compromisso para a próxima semana?</h3><div class="lines"></div></div>
+  </div>
+
+  <div class="bring">
+    <h3>Quero levar <em>para a sessão</em></h3>
+    <div class="lines"></div>
+  </div>
+  <footer><span class="brand"><span class="dot"><svg viewBox="0 0 32 32" fill="none" stroke="#cda333" stroke-width="2.4" stroke-linecap="round"><path d="M8 16h14v4a7 7 0 0 1-14 0v-4z"/></svg></span>Dirlei Junior · Psicólogo · CRP 04/71821</span><span>Material de apoio ao processo terapêutico</span></footer>
+</section>
+
+</body>
+</html>
